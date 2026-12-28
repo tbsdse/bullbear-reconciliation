@@ -1,6 +1,6 @@
-import { parseCSV } from './csv.js';
+import { parseCSV } from './csv.js?v=13';
 import * as pdfjs from './lib/pdf.min.mjs';
-import { readLines, detectType, parseCDBL, parsePayout, parseDPA8, reconcile } from './recon.js';
+import { readLines, detectType, parseCDBL, parsePayout, parseDPA8, reconcile } from './recon.js?v=13';
 pdfjs.GlobalWorkerOptions.workerSrc = './lib/pdf.worker.min.mjs';
 
 const $ = s => document.querySelector(s);

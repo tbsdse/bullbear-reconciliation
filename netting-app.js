@@ -1,7 +1,7 @@
-import { parseCSV } from './csv.js';
+import { parseCSV } from './csv.js?v=13';
 import * as pdfjs from './lib/pdf.min.mjs';
-import { readLines } from './recon.js';
-import { parseList, detectNettingType, parseAdvice, parseSummary, parseDetails, reconcileNetting } from './netting.js';
+import { readLines } from './recon.js?v=13';
+import { parseList, detectNettingType, parseAdvice, parseSummary, parseDetails, reconcileNetting } from './netting.js?v=13';
 pdfjs.GlobalWorkerOptions.workerSrc = './lib/pdf.worker.min.mjs';
 
 const $ = s => document.querySelector(s);

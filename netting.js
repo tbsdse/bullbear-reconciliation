@@ -24,20 +24,25 @@ export function detectNettingType(lines) {
 
 export function parseAdvice(lines) {
   const rows = [], errors = [];
-  let name = null, date = null, inTable = false;
+  let name = null, date = null, inTable = false, naming = false;
   for (const { parts, text } of lines) {
     const d = text.match(/Payin Date\s+(\d\d)\/(\d\d)\/(\d{4})/i);
     if (d) date = `${d[1]}-${MONTHS[d[2] - 1]}-${d[3]}`;
     if (/^Instrument\s+Client ID\s+Pay Qty/i.test(text)) { inTable = true; continue; }
-    if (!inTable) continue;
-    if (/^\*|Page\s+\d+\s+of/.test(text)) { inTable = false; continue; }
+    // পেজের হেডার/ফুটার বাদ
+    if (!inTable || /^\*|Page\s+\d+\s+of|Dhaka Stock Exchange|Net Settlement Report|^(Date:|TREC Code|Report Type|Payin Date)/.test(text)) continue;
     const q = parts.at(-1).s;
     if (parts.length >= 2 && new RegExp(`^${NUM}$`).test(q)) {
       const client = parts.at(-2).s;
       if (parts.length > 2) name = parts.slice(0, -2).map(p => p.s).join(' ');
       if (!name) errors.push('Seller Advice: Instrument নাম পাওয়া যায়নি: ' + text);
       else rows.push({ name, client, qty: toNum(q) });
-    } else name = text;
+      naming = false;
+    } else {
+      // লম্বা নাম একাধিক লাইনে ভেঙে থাকলে জোড়া লাগানো হয়
+      name = naming ? `${name} ${text}` : text;
+      naming = true;
+    }
   }
   return { rows, errors, date };
 }
