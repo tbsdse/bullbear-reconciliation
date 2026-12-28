@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bull Bear Bangladesh Reconciliation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><img src="logo.png" alt="Bull Bear Bangladesh"><div><h1>Reconciliation <span>DEMO</span></h1><p>Bull Bear Bangladesh</p></div></header>
+<nav><button id="navOut" class="on">Pay Out</button><button id="navIn">Pay In</button><button id="navNet">Scrip Netting</button></nav>
+<main id="pagePayOut">
+  <section id="drop">
+    <p>CDBL, ListOfPayOut ও DPA8 — তিনটি PDF বা CSV একসাথে সিলেক্ট করুন অথবা এখানে টেনে আনুন</p>
+    <input type="file" id="files" accept=".pdf,.csv" multiple>
+    <p><button id="demoOut" type="button">নমুনা ডাটা দিয়ে দেখুন</button></p>
+    <ul id="status"></ul>
+  </section>
+  <div id="messages"></div>
+  <section id="result" hidden>
+    <div id="cards"></div>
+    <div class="tools">
+      <input id="search" placeholder="ISIN বা নাম খুঁজুন">
+      <label><input type="checkbox" id="onlyBad"> শুধু Mismatch</label>
+      <button id="excel">Excel ডাউনলোড</button>
+      <button id="print">প্রিন্ট</button>
+      <button id="reset">নতুন করে শুরু</button>
+    </div>
+    <table>
+      <thead><tr><th>SL</th><th>ISIN</th><th>Security Name</th><th>CDBL Free Balance</th><th>ListOfPayOut Quantity</th><th>DPA8 Pay Out Qty</th><th>Status</th></tr></thead>
+      <tbody></tbody>
+      <tfoot></tfoot>
+    </table>
+  </section>
+</main>
+<main id="pagePayIn" hidden>
+  <h2>Pay In Reconciliation</h2>
+  <p class="msg warn">এই অংশটি এখনো চালু হয়নি। Pay In এর ফাইল ও মিলানোর নিয়ম পাওয়ার পর যোগ করা হবে।</p>
+</main>
+<main id="pageNet" hidden>
+  <section id="nDrop" class="drop">
+    <p>Netting share list (CSV), Seller Net Client Advice, ListOfPayIn ও Details ListOfPayIn — সব ফাইল একসাথে দিন</p>
+    <input type="file" id="nFiles" accept=".pdf,.csv,.txt" multiple>
+    <p><button id="demoNet" type="button">নমুনা ডাটা দিয়ে দেখুন</button></p>
+    <ul id="nStatus"></ul>
+  </section>
+  <div id="nMessages"></div>
+  <section id="nResult" hidden>
+    <div id="nCards" class="cards"></div>
+    <div class="tools"><button id="nExcel">Excel ডাউনলোড</button><button id="nPrint">প্রিন্ট</button></div>
+    <h2>শেয়ার অনুযায়ী</h2>
+    <table id="nShares"><thead><tr><th>SL</th><th>Code</th><th>Name</th><th>Advice Pay Qty</th><th>ListOfPayIn Qty</th><th>Details Qty</th><th>Status</th></tr></thead><tbody></tbody></table>
+    <h2>Client অনুযায়ী</h2>
+    <table id="nClients"><thead><tr><th>Client ID</th><th>Name</th><th>Instrument</th><th>Advice Pay Qty</th><th>Details Qty</th><th>Status</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+<footer lang="en">
+  <p class="by">Developed by <strong>MH Sarkar</strong></p>
+  <p class="org">Founder, Bull Bear Bangladesh</p>
+  <p class="tag">Capital Market <span>|</span> Trading Psychology &amp; Investor Awareness</p>
+</footer>
+<script src="lib/exceljs.min.js"></script>
+<script type="module" src="app.js"></script>
+<script type="module" src="netting-app.js"></script>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

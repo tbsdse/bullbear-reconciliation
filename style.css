@@ -1,0 +1,33 @@
+body{margin:0;font-family:"Segoe UI","Nirmala UI",sans-serif;background:#f4f6f9;color:#1c2733}
+header{background:#1f4e78;color:#fff;padding:14px 24px}h1{margin:0;font-size:22px}header p{margin:2px 0 0}
+main{max-width:1100px;margin:20px auto;padding:0 16px}
+#drop,.drop{background:#fff;border:2px dashed #8aa4bf;border-radius:8px;padding:18px;text-align:center}
+#drop.over,.drop.over{background:#e6f0fa}ul{list-style:none;padding:0;margin:10px 0 0}
+.msg{padding:10px 14px;border-radius:6px;margin:10px 0}.err{background:#fde8e8;color:#9b1c1c}.warn{background:#fff4d6;color:#7a5200}.good{background:#e3f6e8;color:#166534}
+#cards,.cards{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.card{background:#fff;border-radius:8px;padding:10px 16px;flex:1;min-width:160px}.card b{display:block;font-size:20px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+button{background:#1f4e78;color:#fff;border:0;border-radius:5px;padding:8px 14px;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{border:1px solid #d5dde6;padding:6px 8px}th{background:#1f4e78;color:#fff}
+td.n{text-align:right}tr.bad td{background:#fde8e8}tfoot td{font-weight:bold}
+@media print{#drop,.drop,.tools{display:none}body{background:#fff}th{color:#000;background:#ddd}}
+nav{background:#163a5b;padding:0 24px}nav button{background:none;border-radius:0;padding:10px 20px;border-bottom:3px solid transparent}nav button.on{border-bottom-color:#fff;font-weight:bold}
+@media print{nav{display:none}}
+body{display:flex;flex-direction:column;min-height:100vh}main{width:100%;box-sizing:border-box}
+footer{margin-top:auto;background:#163a5b;color:#dbe7f3;text-align:center;padding:18px 16px;line-height:1.5}
+footer p{margin:2px 0}
+footer .by{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+footer .by strong{display:block;font-family:Georgia,"Times New Roman",serif;font-size:22px;letter-spacing:.04em;text-transform:none;color:#fff}
+footer .org{font-size:15px;font-weight:600;color:#f2c14e}
+footer .tag{font-size:12.5px;letter-spacing:.05em}footer .tag span{color:#f2c14e;margin:0 6px}
+@media print{body{display:block}footer{background:none;color:#000;border-top:1px solid #999}footer .by strong,footer .org{color:#000}}
+/* Bull Bear Bangladesh রং */
+header{background:#fff;color:#1d2a3a;display:flex;align-items:center;gap:18px;border-bottom:4px solid #e81c24}
+header img{height:70px}header h1{color:#e81c24}header p{color:#3f6f5a;font-weight:600}
+header h1 span{font-size:11px;background:#178a1c;color:#fff;border-radius:4px;padding:2px 7px;vertical-align:middle;letter-spacing:.1em}
+nav,footer{background:#24483a}
+button,th{background:#157a19}
+nav button{background:none}nav button.on{border-bottom-color:#2fd12f}
+#drop,.drop{border-color:#5f8f78}#drop.over,.drop.over{background:#e9f7e9}
+footer .org,footer .tag span{color:#e0b878}
+@media print{header{border:0}th{background:#ddd}}
