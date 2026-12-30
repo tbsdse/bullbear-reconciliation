@@ -1,6 +1,6 @@
-import { parseCSV } from './csv.js?v=13';
+import { parseCSV } from './csv.js?v=16';
 import * as pdfjs from './lib/pdf.min.mjs';
-import { readLines, detectType, parseCDBL, parsePayout, parseDPA8, reconcile } from './recon.js?v=13';
+import { readLines, detectType, parseCDBL, parsePayout, parseDPA8, reconcile } from './recon.js?v=16';
 pdfjs.GlobalWorkerOptions.workerSrc = './lib/pdf.worker.min.mjs';
 
 const $ = s => document.querySelector(s);
@@ -22,6 +22,9 @@ function reset() {
 
 async function load(files) {
   reset();
+  // অন্য মেনুর আগের ফলাফলও মুছে ফেলা হয়
+  $('#nStatus').replaceChildren(); $('#nMessages').replaceChildren(); $('#nResult').hidden = true;
+  $('#search').value = ''; $('#onlyBad').checked = false;
   const mine = run;
   for (const f of files) {
     try {

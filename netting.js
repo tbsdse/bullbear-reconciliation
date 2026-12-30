@@ -17,7 +17,7 @@ export function parseList(text) {
 
 export function detectNettingType(lines) {
   const all = lines.map(l => l.text).join('\n');
-  if (/Seller_Net_Client_Advice/i.test(all)) return 'advice';
+  if (/Seller_Net_(Client|CDBL)_Advice/i.test(all)) return 'advice';
   if (/CDBL Pay IN Report/i.test(all)) return /Summery|Summary/i.test(all) ? 'summary' : 'details';
   return null;
 }
@@ -25,13 +25,24 @@ export function detectNettingType(lines) {
 export function parseAdvice(lines) {
   const rows = [], errors = [];
   let name = null, date = null, inTable = false, naming = false;
+  // CDBL Advice-এ Client ID থাকে না, শুধু শেয়ার অনুযায়ী মোট থাকে
+  const totalsOnly = lines.some(l => /Seller_Net_CDBL_Advice/i.test(l.text));
   for (const { parts, text } of lines) {
     const d = text.match(/Payin Date\s+(\d\d)\/(\d\d)\/(\d{4})/i);
     if (d) date = `${d[1]}-${MONTHS[d[2] - 1]}-${d[3]}`;
-    if (/^Instrument\s+Client ID\s+Pay Qty/i.test(text)) { inTable = true; continue; }
+    if (/^Instrument\s+(Client ID\s+)?Pay Qty/i.test(text)) { inTable = true; continue; }
     // পেজের হেডার/ফুটার বাদ
     if (!inTable || /^\*|Page\s+\d+\s+of|Dhaka Stock Exchange|Net Settlement Report|^(Date:|TREC Code|Report Type|Payin Date)/.test(text)) continue;
     const q = parts.at(-1).s;
+    if (totalsOnly) {
+      if (parts.length >= 2 && new RegExp(`^${NUM}$`).test(q)) {
+        rows.push({ name: [naming ? name : '', ...parts.slice(0, -1).map(p => p.s)].join(' ').trim(), client: '', qty: toNum(q) });
+        naming = false;
+      } else if (new RegExp(`^${NUM}$`).test(text) && naming) {
+        rows.push({ name, client: '', qty: toNum(text) }); naming = false;
+      } else { name = naming ? `${name} ${text}` : text; naming = true; }
+      continue;
+    }
     if (parts.length >= 2 && new RegExp(`^${NUM}$`).test(q)) {
       const client = parts.at(-2).s;
       if (parts.length > 2) name = parts.slice(0, -2).map(p => p.s).join(' ');
@@ -44,7 +55,7 @@ export function parseAdvice(lines) {
       naming = true;
     }
   }
-  return { rows, errors, date };
+  return { rows, errors, date, totalsOnly };
 }
 
 export function parseSummary(lines) {
@@ -86,7 +97,7 @@ export function reconcileNetting(list, advice, summary, details) {
   for (const r of advice.rows) {
     const code = byName.get(normName(r.name));
     if (code) adv.push({ ...r, code });
-    else errors.push(`Seller Advice-এর "${r.name}" Netting list-এ নেই (Client ${r.client}, ${r.qty})`);
+    else errors.push(`Seller Advice-এর "${r.name}" Netting list-এ নেই (${r.client ? `Client ${r.client}, ` : ''}${r.qty})`);
   }
   const rows = list.rows.map(({ code, name }) => {
     const a = sum(adv, r => r.code === code), s = sum(summary.rows, r => r.code === code), d = sum(details.rows, r => r.code === code);
@@ -101,12 +112,12 @@ export function reconcileNetting(list, advice, summary, details) {
       t[src] += r.qty;
       if (src === 'details') t.investor = r.name;
     }
-  const clients = [...keys.values()].map(c => ({ ...c, ok: c.advice === c.details }));
+  const clients = advice.totalsOnly ? [] : [...keys.values()].map(c => ({ ...c, ok: c.advice === c.details }));
   for (const r of rows) {
     r.ok = r.advice === r.summary && r.summary === r.details && clients.every(c => c.code !== r.code || c.ok);
     r.status = !r.ok ? 'Mismatch' : r.advice ? 'Matched' : 'No Pay In';
   }
   const rank = { Mismatch: 0, Matched: 1, 'No Pay In': 2 };
   rows.sort((a, b) => rank[a.status] - rank[b.status] || a.code.localeCompare(b.code));
-  return { rows, clients, errors };
+  return { rows, clients, errors, totalsOnly: !!advice.totalsOnly };
 }

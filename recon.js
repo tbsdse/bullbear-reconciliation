@@ -86,14 +86,14 @@ export function parseDPA8(lines) {
     const d = text.match(/^(\d{2}-\w{3}-\d{4}) \d{2}-\w{3}-\d{4} (\d{2}-\w{3}-\d{4})/);
     if (d) { dates.add(d[2]); continue; }
     const b = text.match(/^(\d{16})\b/); if (b) { bo.add(b[1]); continue; }
-    let rest = parts;
     if (ISIN.test(text)) {
       fail();
-      cur = { isin: text.match(ISIN)[0], name: '', qty: 0 };
-      const words = parts.filter(p => !new RegExp(`^${NUM}$`).test(p.s));
-      cur.name = words.map(p => p.s).join(' ').replace(cur.isin, '').trim();
-      rest = parts.filter(p => !words.includes(p));
+      // ISIN-এর লাইনে শুধু নাম থাকে; নামের সংখ্যা (যেমন "Scheme 2") Quantity নয়
+      cur = { isin: text.match(ISIN)[0], qty: 0 };
+      cur.name = text.replace(cur.isin, '').trim();
+      continue;
     }
+    const rest = parts;
     if (!cur || !rest.length || !rest.every(p => new RegExp(`^${NUM}$`).test(p.s))) continue;
     if (inX === null || outX === null) { errors.push('DPA8: কলাম হেডার পাওয়া যায়নি'); break; }
     const out = rest.filter(p => p.x > (inX + outX) / 2);
